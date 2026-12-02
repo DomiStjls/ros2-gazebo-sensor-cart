@@ -1,0 +1,16 @@
+{
+  "base_target_m": 0.7,
+  "arm_target_rad": -1.05,
+  "passed": true,
+  "base_confirmed_sim_s": 6.44,
+  "arm_first_motion_sim_s": 6.86,
+  "base_reach_sim_s": 4.047000000000001,
+  "arm_reach_sim_s": 3.979,
+  "total_sim_s": 10.027999999999999,
+  "hold_sim_s": 1.0,
+  "base_x_m": 0.6999996673180694,
+  "arm_angle_rad": -1.0499992217212317,
+  "max_base_error_m": 3.3268193055935313e-07,
+  "max_arm_error_rad": 0.004381567270455022,
+  "samples": 504
+}

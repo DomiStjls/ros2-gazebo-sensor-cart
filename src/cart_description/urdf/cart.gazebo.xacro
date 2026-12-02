@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="cart_gazebo" params="controllers_file">
+    <ros2_control name="CartSystem" type="system">
+      <hardware>
+        <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+      </hardware>
+      <joint name="base_slide_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">1</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0</param>
+        </state_interface>
+        <state_interface name="velocity" />
+      </joint>
+      <joint name="arm_joint">
+        <command_interface name="position">
+          <param name="min">-1.5707963267948966</param>
+          <param name="max">0</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0</param>
+        </state_interface>
+        <state_interface name="velocity" />
+      </joint>
+    </ros2_control>
+
+    <gazebo>
+      <plugin filename='libgz_ros2_control-system.so'
+        name='gz_ros2_control::GazeboSimROS2ControlPlugin'>
+        <parameters>${controllers_file}</parameters>
+      </plugin>
+      <plugin filename="gz-sim-pose-publisher-system"
+              name="gz::sim::systems::PosePublisher">
+        <topic>/model/sensor_cart/ground_truth/poses</topic>
+        <publish_model_pose>true</publish_model_pose>
+        <publish_link_pose>true</publish_link_pose>
+        <publish_nested_model_pose>false</publish_nested_model_pose>
+        <publish_visual_pose>false</publish_visual_pose>
+        <publish_collision_pose>false</publish_collision_pose>
+        <publish_sensor_pose>false</publish_sensor_pose>
+        <use_pose_vector_msg>true</use_pose_vector_msg>
+        <static_publisher>false</static_publisher>
+        <update_frequency>50</update_frequency>
+      </plugin>
+      <plugin filename="gz-sim-joint-state-publisher-system"
+              name="gz::sim::systems::JointStatePublisher">
+        <topic>/model/sensor_cart/ground_truth/joint_states</topic>
+        <joint_name>base_slide_joint</joint_name>
+        <joint_name>arm_joint</joint_name>
+        <update_rate>50</update_rate>
+      </plugin>
+    </gazebo>
+
+
+
+  </xacro:macro>
+</robot>

@@ -1,0 +1,18 @@
+{
+  "base_target_m": 0.7,
+  "arm_target_rad": -1.05,
+  "passed": true,
+  "fault_sim_s": 2.501,
+  "cancel_sim_s": 3.101,
+  "stop_sim_s": 3.3,
+  "stop_x_m": 0.20899717726159528,
+  "hold_sim_s": 1.0,
+  "max_stop_drift_m": 0.0016623368462581611,
+  "max_base_speed_mps": 0.018474364856968996,
+  "error_sim_s": 3.101,
+  "reaction_sim_s": 0.6000000000000001,
+  "mission_exit_code": 1,
+  "mission_error": "Нет свежих измерений: поза базы (world_x)",
+  "cancel_confirmed": true,
+  "max_arm_deviation_rad": 7.409216113024005e-07
+}

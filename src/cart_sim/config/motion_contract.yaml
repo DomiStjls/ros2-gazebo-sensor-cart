@@ -1,0 +1,28 @@
+world: cart_lab
+model: sensor_cart
+timing:
+  trajectory_sim_s: 4
+  reach_timeout_sim_s: 5
+  hold_sim_s: 1.0
+  max_gap_sim_s: 0.25
+  max_gap_wall_s: 5.0
+  ready_wall_s: 45.0
+  motion_wall_s: 90.0
+  initial_tolerance: 0.01
+base:
+  joint: base_slide_joint
+  measured_link: base_link
+  unit: m
+  initial_position: 0.0
+  target_min: 0.1
+  target_max: 0.8
+  tolerance: 0.05
+  stopped_velocity: 0.02
+arm:
+  joint: arm_joint
+  unit: rad
+  initial_position: 0.0
+  target_min: -1.2
+  target_max: -0.3
+  tolerance: 0.05
+  stopped_velocity: 0.05
